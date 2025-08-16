@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StayEZ — Book Hotels, Homestays & More</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{ --brand:#E21B2F; --ink:#111827; --muted:#6B7280; }
+    html,body{ font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    .container-safe{ max-width: 1200px; }
+    .card-shadow{ box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+    .chip{ border:1px solid #e5e7eb; }
+    .chip.active{ border-color: var(--brand); color: var(--brand); background:#fff5f6 }
+    .sticky-safe{ position: sticky; top: 0; z-index: 40; backdrop-filter: saturate(180%) blur(8px); }
+  </style>
+</head>
+<body class="bg-white text-slate-800 ">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-50 bg-white shadow-md">
+    <div class="container mx-auto container-safe px-4">
+      <div class="flex items-center justify-between py-3">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 grid place-items-center rounded-xl bg-[var(--brand)] text-white font-black">SZ</div>
+          <div class="leading-tight">
+            <p class="font-extrabold text-xl tracking-tight">StayEZ</p>
+            <p class="text-xs text-slate-500 -mt-0.5">OYO-style booking prototype</p>
+          </div>
+        </div>
+        <!-- Right actions -->
+        <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+          <a href="#" class="hover:text-[var(--brand)]">Become a host</a>
+          <a href="#" class="hover:text-[var(--brand)]">Offers</a>
+          <a href="#" class="hover:text-[var(--brand)]">Support</a>
+          <button id="loginBtn" class="px-4 py-2 rounded-2xl border hover:border-[var(--brand)] hover:text-[var(--brand)]">Log in</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <section class="border-b bg-white pt-20">
+    <div class="container mx-auto container-safe px-4">
+      <div class="-mb-8"></div>
+      <div class="w-full -translate-y-7">
+        <div class="card-shadow rounded-2xl bg-white p-3 md:p-4">
+          <form id="searchForm" class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 items-center">
+            <!-- Where -->
+            <div class="md:col-span-4">
+              <label class="text-xs font-semibold text-slate-500">Where</label>
+              <div class="flex items-center gap-2 rounded-xl border px-3 py-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10c0 7-7.5 11-7.5 11S4.5 17 4.5 10a7.5 7.5 0 1115 0z"/></svg>
+                <input id="where" class="w-full outline-none" type="text" placeholder="Enter city, area or hotel name" />
+              </div>
+            </div>
+            <!-- Check-in -->
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-slate-500">Check-in</label>
+              <input id="checkin" type="date" class="w-full rounded-xl border px-3 py-2.5" />
+            </div>
+            <!-- Check-out -->
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-slate-500">Check-out</label>
+              <input id="checkout" type="date" class="w-full rounded-xl border px-3 py-2.5" />
+            </div>
+            <!-- Guests -->
+            <div class="md:col-span-2">
+              <label class="text-xs font-semibold text-slate-500">Guests</label>
+              <select id="guests" class="w-full rounded-xl border px-3 py-2.5">
+                <option>1 Guest</option>
+                <option selected>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4+ Guests</option>
+              </select>
+            </div>
+            <!-- Search button -->
+            <div class="md:col-span-2 flex items-end">
+              <button class="w-full md:w-auto flex items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-white font-semibold hover:opacity-90" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                Search
+              </button>
+            </div>
+          </form>
+          <!-- Quick chips -->
+          <div class="mt-3 flex flex-wrap gap-2 text-sm">
+            <button class="chip active px-3 py-1.5 rounded-2xl" data-chip="hotels">Hotels</button>
+            <button class="chip px-3 py-1.5 rounded-2xl" data-chip="homes">Homes</button>
+            <button class="chip px-3 py-1.5 rounded-2xl" data-chip="hourly">Hourly Stays</button>
+            <button class="chip px-3 py-1.5 rounded-2xl" data-chip="long">Long Stays</button>
+            <button class="chip px-3 py-1.5 rounded-2xl" data-chip="couple">Couple Friendly</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero / Offer Banner -->
+  <section class="bg-gradient-to-br from-rose-50 to-white">
+    <div class="container mx-auto container-safe px-4">
+      <div class="grid md:grid-cols-2 gap-6 items-center pt-10 pb-8">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Find stays you'll love — anywhere, anytime.</h1>
+          <p class="text-slate-600 mt-3">Browse curated hotels, budget rooms, and premium homes with instant confirmation and flexible cancellations.</p>
+          <div class="mt-5 flex gap-3">
+            <button class="rounded-xl bg-[var(--brand)] text-white px-5 py-3 font-semibold">Explore Nearby</button>
+            <button class="rounded-xl border px-5 py-3 font-semibold">View Offers</button>
+          </div>
+        </div>
+        <div>
+          <div class="w-full h-64 md:h-72 rounded-2xl overflow-hidden card-shadow">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1600&auto=format&fit=crop" alt="Hotel Lobby" class="w-full h-full object-cover"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Cities -->
+  <section class="py-8">
+    <div class="container mx-auto container-safe px-4">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold">Popular cities</h2>
+        <a href="#" class="text-sm text-[var(--brand)] font-semibold">See all</a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <button class="relative overflow-hidden rounded-2xl h-28 group">
+          <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1596212766450-1b0b2e60f3be?q=80&w=1400&auto=format&fit=crop" alt="Mumbai"/>
+          <div class="absolute inset-0 bg-black/30"></div>
+          <span class="absolute bottom-2 left-2 text-white font-semibold">Mumbai</span>
+        </button>
+        <button class="relative overflow-hidden rounded-2xl h-28 group">
+          <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1400&auto=format&fit=crop" alt="Delhi"/>
+          <div class="absolute inset-0 bg-black/30"></div>
+          <span class="absolute bottom-2 left-2 text-white font-semibold">Delhi</span>
+        </button>
+        <button class="relative overflow-hidden rounded-2xl h-28 group">
+          <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1578926375605-eaf7559b1456?q=80&w=1400&auto=format&fit=crop" alt="Bengaluru"/>
+          <div class="absolute inset-0 bg-black/30"></div>
+          <span class="absolute bottom-2 left-2 text-white font-semibold">Bengaluru</span>
+        </button>
+        <button class="relative overflow-hidden rounded-2xl h-28 group">
+          <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1586105251261-72a756497a12?q=80&w=1400&auto=format&fit=crop" alt="Goa"/>
+          <div class="absolute inset-0 bg-black/30"></div>
+          <span class="absolute bottom-2 left-2 text-white font-semibold">Goa</span>
+        </button>
+        <button class="relative overflow-hidden rounded-2xl h-28 group">
+          <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?q=80&w=1400&auto=format&fit=crop" alt="Jaipur"/>
+          <div class="absolute inset-0 bg-black/30"></div>
+          <span class="absolute bottom-2 left-2 text-white font-semibold">Jaipur</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results + Filters -->
+  <section class="py-6 border-t bg-white">
+    <div class="container mx-auto container-safe px-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <h2 class="text-xl font-bold">Stays in <span id="resultsCity">India</span></h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="chip px-3 py-1.5 rounded-2xl" data-filter="breakfast">Free Breakfast</button>
+          <button class="chip px-3 py-1.5 rounded-2xl" data-filter="wifi">Free Wi‑Fi</button>
+          <button class="chip px-3 py-1.5 rounded-2xl" data-filter="ac">AC</button>
+          <button class="chip px-3 py-1.5 rounded-2xl" data-filter="parking">Parking</button>
+          <button class="chip px-3 py-1.5 rounded-2xl" data-filter="pool">Pool</button>
+          <select id="sort" class="ml-2 rounded-xl border px-3 py-1.5 text-sm">
+            <option value="popular">Sort: Most Popular</option>
+            <option value="rating">Sort: Highest Rated</option>
+            <option value="priceAsc">Sort: Price Low→High</option>
+            <option value="priceDesc">Sort: Price High→Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Pagination -->
+      <div class="mt-6 flex justify-center gap-2">
+        <button id="prev" class="px-3 py-2 rounded-lg border disabled:opacity-40">Prev</button>
+        <button id="next" class="px-3 py-2 rounded-lg border">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t">
+    <div class="container mx-auto container-safe px-4">
+      <div class="grid md:grid-cols-4 gap-6 py-8 text-sm">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <div class="h-8 w-8 grid place-items-center rounded-lg bg-[var(--brand)] text-white font-black">SZ</div>
+            <span class="font-bold">StayEZ</span>
+          </div>
+          <p class="text-slate-600">A sample booking UI inspired by OYO — built for rapid prototyping.</p>
+        </div>
+        <div>
+          <p class="font-semibold mb-2">Company</p>
+          <ul class="space-y-1 text-slate-600">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold mb-2">Explore</p>
+          <ul class="space-y-1 text-slate-600">
+            <li><a href="#">Cities</a></li>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Offers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold mb-2">Help</p>
+          <ul class="space-y-1 text-slate-600">
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Cancellation</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="py-4 text-xs text-slate-500 border-t">© <span id="year"></span> StayEZ Prototype. For demo use only.</div>
+    </div>
+  </footer>
+
+  <template id="cardTemplate">
+    <article class="rounded-2xl overflow-hidden border bg-white card-shadow">
+      <div class="relative h-40">
+        <img class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute left-2 top-2 bg-white/90 text-[10px] font-semibold px-2 py-1 rounded">BEST SELLER</div>
+        <button class="absolute right-2 top-2 rounded-full bg-white/90 p-2" title="Save">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.017C4.688 15.36 2.25 12.172 2.25 8.5a5.75 5.75 0 0110.418-3.223A5.75 5.75 0 0123.75 8.5c0 3.672-2.438 6.86-4.739 9.16a25.175 25.175 0 01-4.244 3.017 15.247 15.247 0 01-.383.218l-.022.012-.007.003a.75.75 0 01-.66 0z"/></svg>
+        </button>
+      </div>
+      <div class="p-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="font-semibold leading-tight line-clamp-1"></h3>
+            <p class="text-xs text-slate-500 line-clamp-1"></p>
+            <div class="mt-1 flex items-center gap-1 text-xs"><span class="rating font-semibold"></span><span class="text-slate-500">•</span><span class="amenities text-slate-600"></span></div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">per night</div>
+            <div class="text-lg font-extrabold price"></div>
+          </div>
+        </div>
+        <button class="mt-3 w-full rounded-xl border px-3 py-2 text-sm font-semibold hover:border-[var(--brand)] hover:text-[var(--brand)]">View details</button>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const state = {
+      city: 'India',
+      chips: new Set(['hotels']),
+      filters: new Set(),
+      sort: 'popular',
+      page: 1,
+      perPage: 6,
+      results: []
+    };
+
+    const sampleData = [
+      { id:1, city:'Mumbai', title:'StayEZ Prime Andheri', area:'Andheri East', rating:4.4, price:1799, img:'https://images.unsplash.com/photo-1501117716987-c8e2a3a67b1d?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','ac','parking'] },
+      { id:2, city:'Mumbai', title:'Cozy Rooms BKC', area:'BKC', rating:4.2, price:1499, img:'https://images.unsplash.com/photo-1520256862855-398228c41684?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','breakfast'] },
+      { id:3, city:'Delhi', title:'Budget Inn Karol Bagh', area:'Karol Bagh', rating:4.0, price:1099, img:'https://images.unsplash.com/photo-1560185008-b033106af1ff?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','ac'] },
+      { id:4, city:'Goa', title:'Sea Breeze Resort', area:'Candolim', rating:4.6, price:2599, img:'https://images.unsplash.com/photo-1501117716987-c8e2a3a67b1d?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','pool','breakfast','parking'] },
+      { id:5, city:'Bengaluru', title:'Tech Park Suites', area:'Whitefield', rating:4.3, price:1699, img:'https://images.unsplash.com/photo-1520256862855-398228c41684?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','parking'] },
+      { id:6, city:'Jaipur', title:'Pink City Haven', area:'MI Road', rating:4.5, price:1899, img:'https://images.unsplash.com/photo-1560185008-b033106af1ff?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','ac','breakfast'] },
+      { id:7, city:'Goa', title:'Palm Grove Villas', area:'Calangute', rating:4.7, price:2999, img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','pool','breakfast'] },
+      { id:8, city:'Delhi', title:'Heritage Stay Paharganj', area:'Paharganj', rating:3.9, price:999, img:'https://images.unsplash.com/photo-1586105251261-72a756497a12?q=80&w=1400&auto=format&fit=crop', amenities:['wifi'] },
+      { id:9, city:'Mumbai', title:'Airport Transit Hotel', area:'Vile Parle', rating:4.1, price:1299, img:'https://images.unsplash.com/photo-1560185008-b033106af1ff?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','parking'] },
+      { id:10, city:'Bengaluru', title:'Garden City Stays', area:'Indiranagar', rating:4.4, price:1599, img:'https://images.unsplash.com/photo-1501117716987-c8e2a3a67b1d?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','ac'] },
+      { id:11, city:'Goa', title:'Lagoon Bay Resort', area:'Baga', rating:4.8, price:3499, img:'https://images.unsplash.com/photo-1520256862855-398228c41684?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','pool','parking','breakfast'] },
+      { id:12, city:'Jaipur', title:'Fortview Boutique', area:'Amer Road', rating:4.6, price:2199, img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1400&auto=format&fit=crop', amenities:['wifi','breakfast'] },
+    ];
+
+    const $ = (s, p=document) => p.querySelector(s);
+    const $$ = (s, p=document) => [...p.querySelectorAll(s)];
+
+    function applyFilters(data){
+      let out = data.filter(x => state.city==='India' || x.city.toLowerCase()===state.city.toLowerCase());
+      if(state.filters.size){
+        out = out.filter(x => [...state.filters].every(f => f==='breakfast' ? x.amenities.includes('breakfast') : x.amenities.includes(f)));
+      }
+      switch(state.sort){
+        case 'rating': out.sort((a,b)=>b.rating-a.rating); break;
+        case 'priceAsc': out.sort((a,b)=>a.price-b.price); break;
+        case 'priceDesc': out.sort((a,b)=>b.price-a.price); break;
+        default: out.sort((a,b)=>b.rating*100 - a.price - (a.id%3));
+      }
+      return out;
+    }
+
+    function paginate(arr){
+      const start = (state.page-1)*state.perPage;
+      return arr.slice(start, start+state.perPage);
+    }
+
+    function renderCards(){
+      const pool = applyFilters(sampleData);
+      state.results = pool;
+      const pageItems = paginate(pool);
+      const wrap = $('#cards');
+      wrap.innerHTML = '';
+      const t = $('#cardTemplate');
+      pageItems.forEach(item => {
+        const node = t.content.cloneNode(true);
+        const img = node.querySelector('img');
+        img.src = item.img; img.alt = item.title;
+        node.querySelector('h3').textContent = item.title;
+        node.querySelector('p').textContent = `${item.area} • ${item.city}`;
+        node.querySelector('.rating').textContent = `★ ${item.rating}`;
+        node.querySelector('.amenities').textContent = item.amenities.join(', ');
+        node.querySelector('.price').textContent = `₹${item.price}`;
+        wrap.appendChild(node);
+      });
+      $('#prev').disabled = state.page===1;
+      $('#next').disabled = (state.page*state.perPage)>=pool.length;
+      $('#resultsCity').textContent = state.city;
+    }
+
+    function setActiveChip(btn, group){
+      $$(group).forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Events
+    $('#searchForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const city = $('#where').value.trim();
+      state.city = city || 'India';
+      state.page = 1;
+      renderCards();
+    });
+
+    $$('.chip[data-chip]').forEach(btn=>{
+      btn.addEventListener('click', ()=> setActiveChip(btn, '.chip[data-chip]'));
+    });
+
+    $$('.chip[data-filter]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const key = btn.getAttribute('data-filter');
+        if(state.filters.has(key)) { state.filters.delete(key); btn.classList.remove('active'); }
+        else { state.filters.add(key); btn.classList.add('active'); }
+        state.page = 1; renderCards();
+      });
+    });
+
+    $('#sort').addEventListener('change', e=>{ state.sort = e.target.value; state.page=1; renderCards(); });
+    $('#prev').addEventListener('click', ()=>{ if(state.page>1){ state.page--; renderCards(); }});
+    $('#next').addEventListener('click', ()=>{ state.page++; renderCards(); });
+
+    // Seed defaults
+    (function init(){
+      const today = new Date().toISOString().slice(0,10);
+      $('#checkin').value = today;
+      const co = new Date(Date.now()+86400000).toISOString().slice(0,10);
+      $('#checkout').value = co;
+      $('#year').textContent = new Date().getFullYear();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
